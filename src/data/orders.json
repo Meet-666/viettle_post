@@ -1,0 +1,36 @@
+[
+  {
+    "ORDER_NUMBER": "BM848893946",
+    "SENDER_FULLNAME": "Duong An-04",
+    "SENDER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12,Hồ Chí Minh",
+    "SENDER_PHONE": "09335656565",
+    "RECEIVER_FULLNAME": "Nguyễn Văn A",
+    "RECEIVER_ADDRESS": "Soso18, Phường Thạnh Xuân, Quận 12,Hồ Chí Minh",
+    "RECEIVER_PHONE": "0987654321",
+    "PRODUCT_NAME": "Tên sản phẩm",
+    "PRODUCT_QUANTITY": 1,
+    "PRODUCT_PRICE": 10000000,
+    "PRODUCT_WEIGHT": 10000,
+    "PRODUCT_LENGTH": 0,
+    "PRODUCT_WIDTH": 0,
+    "PRODUCT_HEIGHT": 0,
+    "ORDER_PAYMENT": 3,
+    "ORDER_SERVICE": "VCN",
+    "PRODUCT_TYPE": "HH",
+    "ORDER_SERVICE_ADD": null,
+    "ORDER_NOTE": "Cho khách xem hàng khi nhận, cho xem hàng",
+    "MONEY_COLLECTION": 56827,
+    "EXTRA_MONEY": 0,
+    "CHECK_UNIQUE": true,
+    "PRODUCT_DETAIL": [
+      {
+        "PRODUCT_NAME": "Tên sản phẩm",
+        "PRODUCT_QUANTITY": 1,
+        "PRODUCT_PRICE": 10000000,
+        "PRODUCT_WEIGHT": 10000
+      }
+    ],
+    "ENABLE_SORT_CODE": false,
+    "CREATED_AT": "2026-04-30T08:05:19.895Z"
+  }
+]
