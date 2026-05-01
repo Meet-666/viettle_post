@@ -1,0 +1,71 @@
+[
+  {
+    "receivedAt": "2026-05-01T08:22:39.575Z",
+    "ORDER_NUMBER": "<vtp bill from orders.json>",
+    "ORDER_REFERENCE": "<same or partner ref>",
+    "ORDER_STATUSDATE": "01/05/2026 12:00:00",
+    "ORDER_STATUS": 103,
+    "STATUS_NAME": "Test status",
+    "DATA_SNAPSHOT": {
+      "ORDER_NUMBER": "<vtp bill from orders.json>",
+      "ORDER_REFERENCE": "<same or partner ref>",
+      "ORDER_STATUSDATE": "01/05/2026 12:00:00",
+      "ORDER_STATUS": 103,
+      "STATUS_NAME": "Test status",
+      "NOTE": "manual test"
+    }
+  },
+  {
+    "receivedAt": "2026-05-01T08:24:08.912Z",
+    "ORDER_NUMBER": "89306739352",
+    "ORDER_REFERENCE": "<same or partner ref>",
+    "ORDER_STATUSDATE": "01/05/2026 12:00:00",
+    "ORDER_STATUS": 103,
+    "STATUS_NAME": "Test status",
+    "DATA_SNAPSHOT": {
+      "ORDER_NUMBER": "89306739352",
+      "ORDER_REFERENCE": "<same or partner ref>",
+      "ORDER_STATUSDATE": "01/05/2026 12:00:00",
+      "ORDER_STATUS": 103,
+      "STATUS_NAME": "Test status",
+      "NOTE": "manual test"
+    }
+  },
+  {
+    "receivedAt": "2026-05-01T08:24:27.507Z",
+    "ORDER_NUMBER": "89306739352",
+    "ORDER_REFERENCE": "<same or partner ref>",
+    "ORDER_STATUSDATE": "01/05/2026 12:00:00",
+    "ORDER_STATUS": 200,
+    "STATUS_NAME": "Test status",
+    "DATA_SNAPSHOT": {
+      "ORDER_NUMBER": "89306739352",
+      "ORDER_REFERENCE": "<same or partner ref>",
+      "ORDER_STATUSDATE": "01/05/2026 12:00:00",
+      "ORDER_STATUS": 200,
+      "STATUS_NAME": "Test status",
+      "NOTE": "manual test"
+    }
+  },
+  {
+    "receivedAt": "2026-05-01T08:40:21.983Z",
+    "ORDER_NUMBER": "89306739352",
+    "ORDER_REFERENCE": "YOUR_PARTNER_REF_OR_SAME_AS_ABOVE",
+    "ORDER_STATUSDATE": "01/05/2026 15:30:00",
+    "ORDER_STATUS": 103,
+    "STATUS_NAME": "Post office dispatched for pickup",
+    "DATA_SNAPSHOT": {
+      "ORDER_NUMBER": "89306739352",
+      "ORDER_REFERENCE": "YOUR_PARTNER_REF_OR_SAME_AS_ABOVE",
+      "ORDER_STATUSDATE": "01/05/2026 15:30:00",
+      "ORDER_STATUS": 103,
+      "STATUS_NAME": "Post office dispatched for pickup",
+      "LOCATION_CURRENTLY": "HNI, GLM",
+      "NOTE": "curl test",
+      "REASON_CODE": null,
+      "IS_RETURNING": false,
+      "EMPLOYEE_NAME": "Test User",
+      "EMPLOYEE_PHONE": "84900000000"
+    }
+  }
+]

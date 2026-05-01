@@ -1,36 +1,910 @@
 [
   {
-    "ORDER_NUMBER": "BM848893946",
-    "SENDER_FULLNAME": "Duong An-04",
-    "SENDER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12,Hồ Chí Minh",
-    "SENDER_PHONE": "09335656565",
-    "RECEIVER_FULLNAME": "Nguyễn Văn A",
-    "RECEIVER_ADDRESS": "Soso18, Phường Thạnh Xuân, Quận 12,Hồ Chí Minh",
-    "RECEIVER_PHONE": "0987654321",
-    "PRODUCT_NAME": "Tên sản phẩm",
-    "PRODUCT_QUANTITY": 1,
-    "PRODUCT_PRICE": 10000000,
-    "PRODUCT_WEIGHT": 10000,
-    "PRODUCT_LENGTH": 0,
-    "PRODUCT_WIDTH": 0,
-    "PRODUCT_HEIGHT": 0,
-    "ORDER_PAYMENT": 3,
-    "ORDER_SERVICE": "VCN",
-    "PRODUCT_TYPE": "HH",
-    "ORDER_SERVICE_ADD": null,
-    "ORDER_NOTE": "Cho khách xem hàng khi nhận, cho xem hàng",
-    "MONEY_COLLECTION": 56827,
-    "EXTRA_MONEY": 0,
-    "CHECK_UNIQUE": true,
-    "PRODUCT_DETAIL": [
+    "vtpOrderNumber": "75133021665",
+    "partnerReference": null,
+    "status": 107,
+    "statusHistory": [
       {
-        "PRODUCT_NAME": "Tên sản phẩm",
-        "PRODUCT_QUANTITY": 1,
-        "PRODUCT_PRICE": 10000000,
-        "PRODUCT_WEIGHT": 10000
+        "code": 103,
+        "at": "01/05/2026 11:03:13",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 107,
+        "at": "01/05/2026 11:03:13",
+        "note": "smoke test cancel"
       }
     ],
-    "ENABLE_SORT_CODE": false,
-    "CREATED_AT": "2026-04-30T08:05:19.895Z"
+    "payload": {
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 1 Đại Mỗ, Nam Từ Liêm, Hà Nội",
+      "RECEIVER_FULLNAME": "Nguyen A",
+      "RECEIVER_PHONE": "0987654321",
+      "RECEIVER_ADDRESS": "Số 1 Định Công, Hoàng Mai, Hà Nội",
+      "PRODUCT_NAME": "Kit",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 500000,
+      "PRODUCT_WEIGHT": 500,
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_NOTE": "test",
+      "MONEY_COLLECTION": 0,
+      "CHECK_UNIQUE": false,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T05:33:13.252Z",
+    "updatedAt": "2026-05-01T05:33:13.287Z"
+  },
+  {
+    "vtpOrderNumber": "52398975327",
+    "partnerReference": "ARK-FWD-12345",
+    "status": 200,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 11:27:37",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 11:28:07",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 11:29:37",
+        "note": "Đã nhận hàng"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "ARK-FWD-12345",
+      "CHECK_UNIQUE": false,
+      "ORDER_TYPE": 1,
+      "TYPE": 1,
+      "GROUPADDRESS_ID": 0,
+      "CUS_ID": 0,
+      "PRODUCT_NAME": "Health Test Kit",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "MONEY_COLLECTION": 0,
+      "PRODUCT_PRICE": 500000,
+      "EXTRA_MONEY": 0,
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "LIST_ITEM": [
+        {
+          "PRODUCT_NAME": "Health Test Kit",
+          "PRODUCT_QUANTITY": 1,
+          "PRODUCT_WEIGHT": 500,
+          "PRODUCT_PRICE": 500000
+        }
+      ],
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": "",
+      "ORDER_NOTE": "Handle with care - medical kit",
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 1 Trần Hữu Dực, Phường Đại Mỗ, Nam Từ Liêm, Hà Nội",
+      "SENDER_PROVINCE": 1,
+      "SENDER_DISTRICT": 12,
+      "SENDER_WARD": 49876,
+      "RECEIVER_FULLNAME": "Nguyễn Văn A",
+      "RECEIVER_PHONE": "0987654321",
+      "RECEIVER_ADDRESS": "Số 1 Ô Chợ Dừa, Phường Định Công, Hoàng Mai, Hà Nội",
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_DISTRICT": 4,
+      "RECEIVER_WARD": 74,
+      "ENABLE_SORT_CODE": true
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 4,
+      "WARD_ID": 74
+    },
+    "createdAt": "2026-05-01T05:57:37.402Z",
+    "updatedAt": "2026-05-01T05:59:37.405Z"
+  },
+  {
+    "vtpOrderNumber": "80150486839",
+    "partnerReference": "ARK-FWD-123456",
+    "status": 104,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 11:29:38",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 11:30:08",
+        "note": "Giao cho Bưu tá đi nhận"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "ARK-FWD-123456",
+      "CHECK_UNIQUE": false,
+      "ORDER_TYPE": 1,
+      "TYPE": 1,
+      "GROUPADDRESS_ID": 0,
+      "CUS_ID": 0,
+      "PRODUCT_NAME": "Health Test Kit-1",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "MONEY_COLLECTION": 0,
+      "PRODUCT_PRICE": 500000,
+      "EXTRA_MONEY": 0,
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "LIST_ITEM": [
+        {
+          "PRODUCT_NAME": "Health Test Kit",
+          "PRODUCT_QUANTITY": 1,
+          "PRODUCT_WEIGHT": 500,
+          "PRODUCT_PRICE": 500000
+        }
+      ],
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": "",
+      "ORDER_NOTE": "Handle with care - medical kit",
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 1 Trần Hữu Dực, Phường Đại Mỗ, Nam Từ Liêm, Hà Nội",
+      "SENDER_PROVINCE": 1,
+      "SENDER_DISTRICT": 12,
+      "SENDER_WARD": 49876,
+      "RECEIVER_FULLNAME": "Nguyễn Văn A",
+      "RECEIVER_PHONE": "0987654321",
+      "RECEIVER_ADDRESS": "Số 1 Ô Chợ Dừa, Phường Định Công, Hoàng Mai, Hà Nội",
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_DISTRICT": 4,
+      "RECEIVER_WARD": 74,
+      "ENABLE_SORT_CODE": true
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 4,
+      "WARD_ID": 74
+    },
+    "createdAt": "2026-05-01T05:59:38.439Z",
+    "updatedAt": "2026-05-01T06:00:08.441Z"
+  },
+  {
+    "vtpOrderNumber": "97357952012",
+    "partnerReference": "ARK-FWD-123456",
+    "status": 104,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 11:29:40",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 11:30:10",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "2026-05-01T06:05:13.237Z",
+        "note": "Approved by ops"
+      },
+      {
+        "code": 104,
+        "at": "2026-05-01T06:05:38.295Z",
+        "note": "Approved by ops"
+      },
+      {
+        "code": 104,
+        "at": "2026-05-01T06:05:39.030Z",
+        "note": "Approved by ops"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "ARK-FWD-123456",
+      "CHECK_UNIQUE": false,
+      "ORDER_TYPE": 1,
+      "TYPE": 1,
+      "GROUPADDRESS_ID": 0,
+      "CUS_ID": 0,
+      "PRODUCT_NAME": "Health Test Kit-1",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "MONEY_COLLECTION": 0,
+      "PRODUCT_PRICE": 500000,
+      "EXTRA_MONEY": 0,
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "LIST_ITEM": [
+        {
+          "PRODUCT_NAME": "Health Test Kit",
+          "PRODUCT_QUANTITY": 1,
+          "PRODUCT_WEIGHT": 500,
+          "PRODUCT_PRICE": 500000
+        }
+      ],
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": "",
+      "ORDER_NOTE": "Handle with care - medical kit",
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 1 Trần Hữu Dực, Phường Đại Mỗ, Nam Từ Liêm, Hà Nội",
+      "SENDER_PROVINCE": 1,
+      "SENDER_DISTRICT": 12,
+      "SENDER_WARD": 49876,
+      "RECEIVER_FULLNAME": "Nguyễn Văn A",
+      "RECEIVER_PHONE": "0987654321",
+      "RECEIVER_ADDRESS": "Số 1 Ô Chợ Dừa, Phường Định Công, Hoàng Mai, Hà Nội",
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_DISTRICT": 4,
+      "RECEIVER_WARD": 74,
+      "ENABLE_SORT_CODE": true
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 4,
+      "WARD_ID": 74
+    },
+    "createdAt": "2026-05-01T05:59:40.938Z",
+    "updatedAt": "2026-05-01T06:05:39.030Z"
+  },
+  {
+    "vtpOrderNumber": "89306739352",
+    "partnerReference": null,
+    "status": 103,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 11:30:07",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 103,
+        "at": "2026-05-01T06:03:11.588Z",
+        "note": "Approved by ops"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 12:44:42",
+        "note": "Manual: picked up"
+      },
+      {
+        "code": 107,
+        "at": "01/05/2026 12:45:46",
+        "note": "Đối tác yêu cầu hủy"
+      },
+      {
+        "code": 503,
+        "at": "01/05/2026 12:45:54",
+        "note": "Khách không có nhu cầu nhận",
+        "reasonCode": "30"
+      },
+      {
+        "code": 506,
+        "at": "01/05/2026 12:46:04",
+        "note": "Không liên hệ được người nhận",
+        "reasonCode": "36"
+      },
+      {
+        "code": 102,
+        "at": "01/05/2026 12:46:11",
+        "note": "Nhận hàng không thành công"
+      },
+      {
+        "code": 504,
+        "at": "01/05/2026 12:46:28",
+        "note": "Trả lại người gửi"
+      },
+      {
+        "code": 103,
+        "at": "01/05/2026 12:00:00",
+        "note": "manual test"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 12:00:00",
+        "note": "manual test"
+      },
+      {
+        "code": 103,
+        "at": "01/05/2026 15:30:00",
+        "note": "curl test"
+      }
+    ],
+    "payload": {
+      "SENDER_FULLNAME": "AllRangeKit Warehouse-10",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 1 Trần Hữu Dực, Phường Đại Mỗ, Nam Từ Liêm, Hà Nội",
+      "RECEIVER_FULLNAME": "Nguyễn Văn A (updated)",
+      "RECEIVER_PHONE": "0987654321",
+      "RECEIVER_ADDRESS": "Số 99 Định Công, Hoàng Mai, Hà Nội",
+      "PRODUCT_NAME": "Health Test Kit",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 500000,
+      "PRODUCT_WEIGHT": 600,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "Updated note",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "CHECK_UNIQUE": true,
+      "PRODUCT_DETAIL": [
+        {
+          "PRODUCT_NAME": "Health Test Kit",
+          "PRODUCT_QUANTITY": 1,
+          "PRODUCT_PRICE": 500000,
+          "PRODUCT_WEIGHT": 500
+        }
+      ],
+      "ENABLE_SORT_CODE": false,
+      "SENDER_PROVINCE": 2,
+      "SENDER_WARD": 7102,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876,
+      "ORDER_NUMBER": "89306739352"
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T06:00:07.066Z",
+    "updatedAt": "2026-05-01T08:40:21.984Z"
+  },
+  {
+    "vtpOrderNumber": "71314012083",
+    "partnerReference": null,
+    "status": 501,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 11:36:59",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 11:37:29",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 11:38:59",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 11:41:59",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 11:44:59",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 11:47:59",
+        "note": "Đang giao hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 11:50:59",
+        "note": "Giao thành công"
+      }
+    ],
+    "payload": {
+      "SENDER_FULLNAME": "Nguyễn Văn A",
+      "SENDER_PHONE": "0987654321",
+      "SENDER_ADDRESS": "Số 1 Định Công, Hoàng Mai, Hà Nội",
+      "RECEIVER_FULLNAME": "AllRangeKit Lab",
+      "RECEIVER_PHONE": "0900000000",
+      "RECEIVER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "PRODUCT_NAME": "Test Sample Return",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 0,
+      "PRODUCT_WEIGHT": 200,
+      "PRODUCT_LENGTH": 15,
+      "PRODUCT_WIDTH": 10,
+      "PRODUCT_HEIGHT": 5,
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_NOTE": "Biological sample - keep upright",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "CHECK_UNIQUE": false,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 2,
+      "RECEIVER_WARD": 7102
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 2,
+      "DISTRICT_ID": 65,
+      "WARD_ID": 7102
+    },
+    "createdAt": "2026-05-01T06:06:59.239Z",
+    "updatedAt": "2026-05-01T06:20:59.247Z"
+  },
+  {
+    "vtpOrderNumber": "31799309416",
+    "partnerReference": null,
+    "status": 501,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 11:37:33",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 11:38:03",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 11:39:33",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 11:42:33",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 11:45:33",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 11:48:33",
+        "note": "Đang giao hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 11:51:33",
+        "note": "Giao thành công"
+      }
+    ],
+    "payload": {
+      "SENDER_FULLNAME": "Nguyễn Văn A",
+      "SENDER_PHONE": "0987654321",
+      "SENDER_ADDRESS": "Số 1 Định Công, Hoàng Mai, Hà Nội",
+      "RECEIVER_FULLNAME": "AllRangeKit Lab",
+      "RECEIVER_PHONE": "0900000000",
+      "RECEIVER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "PRODUCT_NAME": "Test Sample Return",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 0,
+      "PRODUCT_WEIGHT": 200,
+      "PRODUCT_LENGTH": 15,
+      "PRODUCT_WIDTH": 10,
+      "PRODUCT_HEIGHT": 5,
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_NOTE": "Biological sample - keep upright",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "CHECK_UNIQUE": false,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 2,
+      "RECEIVER_WARD": 7102
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 2,
+      "DISTRICT_ID": 65,
+      "WARD_ID": 7102
+    },
+    "createdAt": "2026-05-01T06:07:33.240Z",
+    "updatedAt": "2026-05-01T06:21:33.247Z"
+  },
+  {
+    "vtpOrderNumber": "46323825944",
+    "partnerReference": "ARK-FWD-123456",
+    "status": 501,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 12:31:29",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 12:31:59",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 12:33:29",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 12:36:29",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 12:39:29",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 12:42:29",
+        "note": "Đang giao hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 12:45:29",
+        "note": "Giao thành công"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "ARK-FWD-123456",
+      "CHECK_UNIQUE": false,
+      "ORDER_TYPE": 1,
+      "TYPE": 1,
+      "GROUPADDRESS_ID": 0,
+      "CUS_ID": 0,
+      "PRODUCT_NAME": "Health Test Kit-1",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "MONEY_COLLECTION": 0,
+      "PRODUCT_PRICE": 500000,
+      "EXTRA_MONEY": 0,
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "LIST_ITEM": [
+        {
+          "PRODUCT_NAME": "Health Test Kit",
+          "PRODUCT_QUANTITY": 1,
+          "PRODUCT_WEIGHT": 500,
+          "PRODUCT_PRICE": 500000
+        }
+      ],
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": "",
+      "ORDER_NOTE": "Handle with care - medical kit",
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 1 Trần Hữu Dực, Phường Đại Mỗ, Nam Từ Liêm, Hà Nội",
+      "SENDER_PROVINCE": 1,
+      "SENDER_DISTRICT": 12,
+      "SENDER_WARD": 49876,
+      "RECEIVER_FULLNAME": "Nguyễn Văn A",
+      "RECEIVER_PHONE": "0987654321",
+      "RECEIVER_ADDRESS": "Số 1 Ô Chợ Dừa, Phường Định Công, Hoàng Mai, Hà Nội",
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_DISTRICT": 4,
+      "RECEIVER_WARD": 74,
+      "ENABLE_SORT_CODE": true
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 4,
+      "WARD_ID": 74
+    },
+    "createdAt": "2026-05-01T07:01:29.283Z",
+    "updatedAt": "2026-05-01T07:15:29.290Z"
+  },
+  {
+    "vtpOrderNumber": "80765885193",
+    "partnerReference": null,
+    "status": 500,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 13:35:17",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 13:35:47",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 13:37:17",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 13:40:17",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 13:43:17",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 13:46:17",
+        "note": "Đang giao hàng"
+      }
+    ],
+    "payload": {
+      "SENDER_PHONE": "0900000000",
+      "RECEIVER_FULLNAME": "Smoke Test Receiver",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_SERVICE": "VCN",
+      "RECEIVER_PHONE": "0911111111",
+      "SENDER_FULLNAME": "Smoke Test Warehouse",
+      "PRODUCT_QUANTITY": 1,
+      "EXTRA_MONEY": 0,
+      "PRODUCT_LENGTH": 10,
+      "PRODUCT_NAME": "Smoke order",
+      "MONEY_COLLECTION": 0,
+      "PRODUCT_WIDTH": 10,
+      "PRODUCT_HEIGHT": 10,
+      "SENDER_ADDRESS": "Test address 1",
+      "ORDER_PAYMENT": 1,
+      "PRODUCT_WEIGHT": 500,
+      "RECEIVER_ADDRESS": "Receiver address 1",
+      "PRODUCT_PRICE": 100000,
+      "ORDER_NOTE": "smoke",
+      "CHECK_UNIQUE": false,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T08:05:17.101Z",
+    "updatedAt": "2026-05-01T08:16:17.112Z"
+  },
+  {
+    "vtpOrderNumber": "96350783369",
+    "partnerReference": "ORD-260319-6411",
+    "status": 400,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 13:39:17",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 13:39:47",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 13:41:17",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 13:44:17",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 13:47:17",
+        "note": "Đi tuyến nhận đến"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "ORD-260319-6411",
+      "CHECK_UNIQUE": false,
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "RECEIVER_FULLNAME": "Hit null",
+      "RECEIVER_PHONE": "+84123123123",
+      "RECEIVER_ADDRESS": "House no HNEV78, Xã Cốc Pàng, Huyện Bảo Lạc, Tỉnh Cao Bằng",
+      "PRODUCT_NAME": "AllrangeKit Extended STI Screening",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 495000,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "AllRangeKit order ORD-260319-6411",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "SENDER_PROVINCE": 2,
+      "SENDER_WARD": 7102,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T08:09:17.727Z",
+    "updatedAt": "2026-05-01T08:17:17.733Z"
+  },
+  {
+    "vtpOrderNumber": "11086473603",
+    "partnerReference": "KIT-VUA-DAC024",
+    "status": 501,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 14:07:55",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 14:08:25",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 14:09:55",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 14:12:55",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 14:15:55",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 14:18:55",
+        "note": "Đang giao hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 14:21:55",
+        "note": "Giao thành công"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "KIT-VUA-DAC024",
+      "CHECK_UNIQUE": false,
+      "SENDER_FULLNAME": "hit",
+      "SENDER_PHONE": "0932719955",
+      "SENDER_ADDRESS": "specific adress, Phường Phú Thượng, Quận Tây Hồ, Thành phố Hà Nội, Vietnam",
+      "RECEIVER_FULLNAME": "AllRangeKit Lab",
+      "RECEIVER_PHONE": "0900000000",
+      "RECEIVER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "PRODUCT_NAME": "Test Sample Return",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 0,
+      "PRODUCT_WEIGHT": 200,
+      "PRODUCT_LENGTH": 15,
+      "PRODUCT_WIDTH": 10,
+      "PRODUCT_HEIGHT": 5,
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VHT",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "Sample return for kit VUA-DAC024",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 2,
+      "RECEIVER_WARD": 7102
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 2,
+      "DISTRICT_ID": 65,
+      "WARD_ID": 7102
+    },
+    "createdAt": "2026-05-01T08:37:55.111Z",
+    "updatedAt": "2026-05-01T08:51:55.118Z"
+  },
+  {
+    "vtpOrderNumber": "35221663937",
+    "partnerReference": "ORD-260319-4158",
+    "status": 501,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 14:09:36",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 14:10:06",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 14:11:36",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 14:14:36",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 14:17:36",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 14:20:36",
+        "note": "Đang giao hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 14:23:36",
+        "note": "Giao thành công"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "ORD-260319-4158",
+      "CHECK_UNIQUE": false,
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "RECEIVER_FULLNAME": "Test user",
+      "RECEIVER_PHONE": "0123123123",
+      "RECEIVER_ADDRESS": "house 23, Xã Lũng Cú, Huyện Đồng Văn, Tỉnh Hà Giang",
+      "PRODUCT_NAME": "AllrangeKit Extended STI Screening",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 495000,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "AllRangeKit order ORD-260319-4158",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "SENDER_PROVINCE": 2,
+      "SENDER_WARD": 7102,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T08:39:36.466Z",
+    "updatedAt": "2026-05-01T08:53:36.475Z"
   }
 ]
