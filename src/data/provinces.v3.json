@@ -1,0 +1,7 @@
+[
+  { "PROVINCE_ID": 1,  "PROVINCE_CODE": "ADM1-01", "PROVINCE_NAME": "Thành phố Hà Nội" },
+  { "PROVINCE_ID": 2,  "PROVINCE_CODE": "ADM1-79", "PROVINCE_NAME": "Thành phố Hồ Chí Minh" },
+  { "PROVINCE_ID": 5,  "PROVINCE_CODE": "ADM1-92", "PROVINCE_NAME": "Thành phố Cần Thơ" },
+  { "PROVINCE_ID": 37, "PROVINCE_CODE": "ADM1-46", "PROVINCE_NAME": "Thành phố Huế" },
+  { "PROVINCE_ID": 36, "PROVINCE_CODE": "ADM1-36", "PROVINCE_NAME": "Tỉnh Nam Định" }
+]

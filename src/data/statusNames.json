@@ -1,0 +1,23 @@
+{
+  "101": "VTP hủy nhận hàng",
+  "102": "Nhận hàng không thành công",
+  "103": "Bưu cục cử đi nhận",
+  "104": "Giao cho Bưu tá đi nhận",
+  "107": "Đối tác yêu cầu hủy",
+  "200": "Đã nhận hàng",
+  "201": "VTP hủy đơn",
+  "202": "Sửa phiếu gửi",
+  "300": "Đi tuyến phát đi",
+  "400": "Đi tuyến nhận đến",
+  "500": "Đang giao hàng",
+  "501": "Giao thành công",
+  "503": "Tiêu hủy theo yêu cầu",
+  "504": "Trả lại người gửi",
+  "505": "Yêu cầu hoàn tiền",
+  "506": "Giao hàng không thành công",
+  "507": "Khách hàng đến bưu cục",
+  "508": "Yêu cầu chuyển hoàn",
+  "509": "Đã chuyển bưu cục khác",
+  "515": "Duyệt hoàn",
+  "550": "Khách yêu cầu chuyển hoàn"
+}

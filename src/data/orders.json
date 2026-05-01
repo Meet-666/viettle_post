@@ -1,36 +1,48 @@
 [
   {
-    "ORDER_NUMBER": "BM848893946",
-    "SENDER_FULLNAME": "Duong An-04",
-    "SENDER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12,Hồ Chí Minh",
-    "SENDER_PHONE": "09335656565",
-    "RECEIVER_FULLNAME": "Nguyễn Văn A",
-    "RECEIVER_ADDRESS": "Soso18, Phường Thạnh Xuân, Quận 12,Hồ Chí Minh",
-    "RECEIVER_PHONE": "0987654321",
-    "PRODUCT_NAME": "Tên sản phẩm",
-    "PRODUCT_QUANTITY": 1,
-    "PRODUCT_PRICE": 10000000,
-    "PRODUCT_WEIGHT": 10000,
-    "PRODUCT_LENGTH": 0,
-    "PRODUCT_WIDTH": 0,
-    "PRODUCT_HEIGHT": 0,
-    "ORDER_PAYMENT": 3,
-    "ORDER_SERVICE": "VCN",
-    "PRODUCT_TYPE": "HH",
-    "ORDER_SERVICE_ADD": null,
-    "ORDER_NOTE": "Cho khách xem hàng khi nhận, cho xem hàng",
-    "MONEY_COLLECTION": 56827,
-    "EXTRA_MONEY": 0,
-    "CHECK_UNIQUE": true,
-    "PRODUCT_DETAIL": [
+    "vtpOrderNumber": "75133021665",
+    "partnerReference": null,
+    "status": 107,
+    "statusHistory": [
       {
-        "PRODUCT_NAME": "Tên sản phẩm",
-        "PRODUCT_QUANTITY": 1,
-        "PRODUCT_PRICE": 10000000,
-        "PRODUCT_WEIGHT": 10000
+        "code": 103,
+        "at": "01/05/2026 11:03:13",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 107,
+        "at": "01/05/2026 11:03:13",
+        "note": "smoke test cancel"
       }
     ],
-    "ENABLE_SORT_CODE": false,
-    "CREATED_AT": "2026-04-30T08:05:19.895Z"
+    "payload": {
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 1 Đại Mỗ, Nam Từ Liêm, Hà Nội",
+      "RECEIVER_FULLNAME": "Nguyen A",
+      "RECEIVER_PHONE": "0987654321",
+      "RECEIVER_ADDRESS": "Số 1 Định Công, Hoàng Mai, Hà Nội",
+      "PRODUCT_NAME": "Kit",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 500000,
+      "PRODUCT_WEIGHT": 500,
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "PRODUCT_TYPE": "HH",
+      "ORDER_NOTE": "test",
+      "MONEY_COLLECTION": 0,
+      "CHECK_UNIQUE": false,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T05:33:13.252Z",
+    "updatedAt": "2026-05-01T05:33:13.287Z"
   }
 ]
