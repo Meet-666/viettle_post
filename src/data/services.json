@@ -1,0 +1,57 @@
+[
+  {
+    "MA_DV_CHINH": "VCN",
+    "TEN_DICHVU": "Chuyển phát nhanh",
+    "GIA_CUOC": 30000,
+    "THOI_GIAN": "24 giờ",
+    "EXCHANGE_WEIGHT": 0,
+    "INTERNATIONAL": false,
+    "EXTRA_SERVICE": [
+      { "SERVICE_CODE": "GBP", "SERVICE_NAME": "Báo phát", "DESCRIPTION": null },
+      { "SERVICE_CODE": "XMG", "SERVICE_NAME": "Thu tiền xem hàng", "DESCRIPTION": null }
+    ]
+  },
+  {
+    "MA_DV_CHINH": "VHT",
+    "TEN_DICHVU": "Tiết kiệm",
+    "GIA_CUOC": 22000,
+    "THOI_GIAN": "48 giờ",
+    "EXCHANGE_WEIGHT": 0,
+    "INTERNATIONAL": false,
+    "EXTRA_SERVICE": [
+      { "SERVICE_CODE": "GGD", "SERVICE_NAME": "Giao tại điểm giao dịch", "DESCRIPTION": null }
+    ]
+  },
+  {
+    "MA_DV_CHINH": "PHS",
+    "TEN_DICHVU": "Nội tỉnh tiết kiệm",
+    "GIA_CUOC": 16500,
+    "THOI_GIAN": "24 giờ",
+    "EXCHANGE_WEIGHT": 0,
+    "INTERNATIONAL": false,
+    "EXTRA_SERVICE": [
+      { "SERVICE_CODE": "GBP", "SERVICE_NAME": "Báo phát", "DESCRIPTION": null }
+    ]
+  },
+  {
+    "MA_DV_CHINH": "LCOD",
+    "TEN_DICHVU": "Chuyển phát COD",
+    "GIA_CUOC": 35000,
+    "THOI_GIAN": "24 giờ",
+    "EXCHANGE_WEIGHT": 0,
+    "INTERNATIONAL": false,
+    "EXTRA_SERVICE": [
+      { "SERVICE_CODE": "XMG", "SERVICE_NAME": "Thu tiền xem hàng", "DESCRIPTION": null },
+      { "SERVICE_CODE": "GNG", "SERVICE_NAME": "Giao nguyên gốc", "DESCRIPTION": null }
+    ]
+  },
+  {
+    "MA_DV_CHINH": "EMS",
+    "TEN_DICHVU": "EMS quốc tế",
+    "GIA_CUOC": 250000,
+    "THOI_GIAN": "5-7 ngày",
+    "EXCHANGE_WEIGHT": 0,
+    "INTERNATIONAL": true,
+    "EXTRA_SERVICE": []
+  }
+]

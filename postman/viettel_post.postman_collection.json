@@ -1,0 +1,874 @@
+{
+  "info": {
+    "_postman_id": "8a1c5b3e-7f0e-4f2a-9a1f-1b2c3d4e5f60",
+    "name": "Viettel Post (Mock)",
+    "description": "Dummy backend that mirrors the real Viettel Post API surface (see repo file VIETTELPOST_DUMMY_BACKEND_API_SPEC.md).\n\n## Variables\n| Variable | Purpose |\n|---|---|\n| `baseUrl` | Mock: `http://localhost:3000`. Cutover: use `partnerDevUrl` or `partnerProdUrl`. |\n| `partnerDevUrl` | Real VTP dev: `https://partnerdev.viettelpost.vn` |\n| `partnerProdUrl` | Real VTP prod: `https://partner.viettelpost.vn` |\n| `vtpToken` | `Token` header value (`data.token` from Login). |\n| `forwardOrderNumber` / `reverseOrderNumber` | Saved by createOrderNlp tests (kit→customer vs sample→lab). |\n| `printCode` | Saved from `printing-code` response (`message` field, not `data`). |\n\n## Headers\nProtected routes require:\n- `Token: {{vtpToken}}` (JWT-shaped string)\n- `Content-Type: application/json;charset=UTF-8`\n\n## Recommended flow\n1. `Auth > Login` → saves `vtpToken`\n2. `Auth > Owner Connect` (optional) → longer-lived mock token\n3. `Pricing > getPriceAll` / `getPriceAllNlp`\n4. `Orders - Forward Leg > createOrderNlp` → `forwardOrderNumber`\n5. `Orders - Reverse Leg > createOrderNlp` → `reverseOrderNumber`\n6. `Printing > printing-code (forward only)` or `(forward + reverse)`\n7. `Printing > Build Print URLs (mock, query)` — uses `?code=` so base64 `+`/`/` works\n8. `Mock Control` for manual statuses\n\nCutover: point `baseUrl` at partner URL and paste real token into `vtpToken`. Hide/disable `Mock Control` folder — those routes exist only on the mock.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "partnerDevUrl", "value": "https://partnerdev.viettelpost.vn", "type": "string" },
+    { "key": "partnerProdUrl", "value": "https://partner.viettelpost.vn", "type": "string" },
+    { "key": "vtpToken", "value": "", "type": "string" },
+    { "key": "forwardOrderNumber", "value": "", "type": "string" },
+    { "key": "reverseOrderNumber", "value": "", "type": "string" },
+    { "key": "printCode", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Server Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] },
+            "description": "Sanity check that the mock is up. Returns name, env and a status message."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (POST /v2/user/Login)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('vtpToken', json.data.token);",
+                  "  console.log('Saved vtpToken =', json.data.token.slice(0, 24) + '...');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json;charset=UTF-8" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"USERNAME\": \"0933177454\",\n  \"PASSWORD\": \"xyz@222\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/user/Login",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "user", "Login"]
+            },
+            "description": "Returns a temp token. Test script saves `data.token` into the `vtpToken` collection variable."
+          }
+        },
+        {
+          "name": "Login (seed admin username)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('vtpToken', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json;charset=UTF-8" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"USERNAME\": \"admin\",\n  \"PASSWORD\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/user/Login",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "user", "Login"]
+            },
+            "description": "Second seeded account from src/data/accounts.json — matches README smoke-test credentials."
+          }
+        },
+        {
+          "name": "Owner Connect (POST /v2/user/ownerconnect)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('vtpToken', json.data.token);",
+                  "  console.log('Saved long-term vtpToken');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"USERNAME\": \"0933177454\",\n  \"PASSWORD\": \"xyz@222\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/user/ownerconnect",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "user", "ownerconnect"]
+            },
+            "description": "Exchanges a temp token for a long-term (1 year in real VTP) token. Same payload as Login."
+          }
+        },
+        {
+          "name": "Login VTP (POST /v2/user/LoginVTP)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('vtpToken', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json;charset=UTF-8" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"58346742179D84F2E9\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/user/LoginVTP",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "user", "LoginVTP"]
+            },
+            "description": "Login with a secret token that the user copied from the VTP web UI."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories V2",
+      "item": [
+        {
+          "name": "List Provinces",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/categories/listProvince",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "categories", "listProvince"]
+            }
+          }
+        },
+        {
+          "name": "List Districts (provinceId=1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/categories/listDistrict?provinceId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "categories", "listDistrict"],
+              "query": [{ "key": "provinceId", "value": "1" }]
+            },
+            "description": "Returns districts for Hà Nội plus the special DISTRICT_VALUE='NEW' bridge entry to the 2-level admin system."
+          }
+        },
+        {
+          "name": "List Wards (districtId=12)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/categories/listWards?districtId=12",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "categories", "listWards"],
+              "query": [{ "key": "districtId", "value": "12" }]
+            }
+          }
+        },
+        {
+          "name": "List Districts (provinceId=-1 all)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/categories/listDistrict?provinceId=-1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "categories", "listDistrict"],
+              "query": [{ "key": "provinceId", "value": "-1" }]
+            },
+            "description": "Spec: pass -1 to fetch all districts."
+          }
+        },
+        {
+          "name": "List Wards (districtId=-1 all)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v2/categories/listWards?districtId=-1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "categories", "listWards"],
+              "query": [{ "key": "districtId", "value": "-1" }]
+            },
+            "description": "Spec: pass -1 for all wards."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories V3",
+      "item": [
+        {
+          "name": "List Provinces (new admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/categories/listProvinceNew",
+              "host": ["{{baseUrl}}"],
+              "path": ["v3", "categories", "listProvinceNew"]
+            }
+          }
+        },
+        {
+          "name": "List Wards (provinceId=1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/categories/listWardsNew?provinceId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v3", "categories", "listWardsNew"],
+              "query": [{ "key": "provinceId", "value": "1" }]
+            }
+          }
+        },
+        {
+          "name": "List Wards (provinceId=-1 all)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/categories/listWardsNew?provinceId=-1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v3", "categories", "listWardsNew"],
+              "query": [{ "key": "provinceId", "value": "-1" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "item": [
+        {
+          "name": "getPriceAll (raw array)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SENDER_DISTRICT\": 12,\n  \"SENDER_PROVINCE\": 1,\n  \"SENDER_WARD\": 49876,\n  \"RECEIVER_DISTRICT\": 4,\n  \"RECEIVER_PROVINCE\": 1,\n  \"RECEIVER_WARD\": 74,\n  \"PRODUCT_TYPE\": \"HH\",\n  \"PRODUCT_WEIGHT\": 200,\n  \"PRODUCT_PRICE\": 500000,\n  \"MONEY_COLLECTION\": 0,\n  \"PRODUCT_LENGTH\": 10,\n  \"PRODUCT_WIDTH\": 10,\n  \"PRODUCT_HEIGHT\": 10,\n  \"TYPE\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/getPriceAll",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "getPriceAll"]
+            },
+            "description": "Returns a raw JSON array (no envelope) of available services for the given route."
+          }
+        },
+        {
+          "name": "getPriceAll TYPE 0 international (EMS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SENDER_DISTRICT\": 12,\n  \"SENDER_PROVINCE\": 1,\n  \"SENDER_WARD\": 49876,\n  \"RECEIVER_DISTRICT\": 4,\n  \"RECEIVER_PROVINCE\": 1,\n  \"RECEIVER_WARD\": 74,\n  \"PRODUCT_TYPE\": \"HH\",\n  \"PRODUCT_WEIGHT\": 500,\n  \"PRODUCT_PRICE\": 1000000,\n  \"MONEY_COLLECTION\": 0,\n  \"PRODUCT_LENGTH\": 20,\n  \"PRODUCT_WIDTH\": 15,\n  \"PRODUCT_HEIGHT\": 10,\n  \"TYPE\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/getPriceAll",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "getPriceAll"]
+            },
+            "description": "`TYPE` 0 = international on real VTP. Mock filters to EMS-only-style rows (`INTERNATIONAL: true` in services seed)."
+          }
+        },
+        {
+          "name": "getPriceAllNlp",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SENDER_ADDRESS\": \"Đại Mỗ, Nam Từ Liêm, Hà Nội\",\n  \"RECEIVER_ADDRESS\": \"Định Công, Hoàng Mai, Hà Nội\",\n  \"PRODUCT_TYPE\": \"HH\",\n  \"PRODUCT_WEIGHT\": 200,\n  \"PRODUCT_PRICE\": 500000,\n  \"MONEY_COLLECTION\": 0,\n  \"PRODUCT_LENGTH\": 10,\n  \"PRODUCT_WIDTH\": 10,\n  \"PRODUCT_HEIGHT\": 10,\n  \"TYPE\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/getPriceAllNlp",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "getPriceAllNlp"]
+            },
+            "description": "Same as getPriceAll but uses NLP address strings. Response also includes resolved Province/District/Ward IDs."
+          }
+        },
+        {
+          "name": "getPrice (single service)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PRODUCT_WEIGHT\": 200,\n  \"PRODUCT_PRICE\": 500000,\n  \"MONEY_COLLECTION\": 0,\n  \"ORDER_SERVICE\": \"VCN\",\n  \"ORDER_SERVICE_ADD\": \"\",\n  \"SENDER_DISTRICT\": 12,\n  \"SENDER_PROVINCE\": 1,\n  \"SENDER_WARD\": 49876,\n  \"RECEIVER_DISTRICT\": 4,\n  \"RECEIVER_PROVINCE\": 1,\n  \"RECEIVER_WARD\": 74,\n  \"PRODUCT_LENGTH\": 10,\n  \"PRODUCT_WIDTH\": 10,\n  \"PRODUCT_HEIGHT\": 10,\n  \"PRODUCT_TYPE\": \"HH\",\n  \"NATIONAL_TYPE\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/getPrice",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "getPrice"]
+            }
+          }
+        },
+        {
+          "name": "getPriceNlp (single service, NLP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PRODUCT_WEIGHT\": 200,\n  \"PRODUCT_PRICE\": 500000,\n  \"MONEY_COLLECTION\": 0,\n  \"ORDER_SERVICE\": \"VHT\",\n  \"ORDER_SERVICE_ADD\": \"\",\n  \"SENDER_ADDRESS\": \"Đại Mỗ, Nam Từ Liêm, Hà Nội\",\n  \"RECEIVER_ADDRESS\": \"Định Công, Hoàng Mai, Hà Nội\",\n  \"PRODUCT_LENGTH\": 10,\n  \"PRODUCT_WIDTH\": 10,\n  \"PRODUCT_HEIGHT\": 10,\n  \"PRODUCT_TYPE\": \"HH\",\n  \"NATIONAL_TYPE\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/getPriceNlp",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "getPriceNlp"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders - Forward Leg (kit -> customer)",
+      "description": "AllRangeKit Order entity. Sender = warehouse, Receiver = customer.",
+      "item": [
+        {
+          "name": "createOrder (by ID)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"ARK-FWD-12345\",\n  \"CHECK_UNIQUE\": false,\n  \"ORDER_TYPE\": 1,\n  \"TYPE\": 1,\n  \"GROUPADDRESS_ID\": 0,\n  \"CUS_ID\": 0,\n  \"PRODUCT_NAME\": \"Health Test Kit\",\n  \"PRODUCT_TYPE\": \"HH\",\n  \"ORDER_PAYMENT\": 1,\n  \"MONEY_COLLECTION\": 0,\n  \"PRODUCT_PRICE\": 500000,\n  \"EXTRA_MONEY\": 0,\n  \"PRODUCT_QUANTITY\": 1,\n  \"PRODUCT_WEIGHT\": 500,\n  \"PRODUCT_LENGTH\": 20,\n  \"PRODUCT_WIDTH\": 15,\n  \"PRODUCT_HEIGHT\": 10,\n  \"LIST_ITEM\": [\n    { \"PRODUCT_NAME\": \"Health Test Kit\", \"PRODUCT_QUANTITY\": 1, \"PRODUCT_WEIGHT\": 500, \"PRODUCT_PRICE\": 500000 }\n  ],\n  \"ORDER_SERVICE\": \"VCN\",\n  \"ORDER_SERVICE_ADD\": \"\",\n  \"ORDER_NOTE\": \"Handle with care - medical kit\",\n  \"SENDER_FULLNAME\": \"AllRangeKit Warehouse\",\n  \"SENDER_PHONE\": \"0900000000\",\n  \"SENDER_ADDRESS\": \"Số 1 Trần Hữu Dực, Phường Đại Mỗ, Nam Từ Liêm, Hà Nội\",\n  \"SENDER_PROVINCE\": 1,\n  \"SENDER_DISTRICT\": 12,\n  \"SENDER_WARD\": 49876,\n  \"RECEIVER_FULLNAME\": \"Nguyễn Văn A\",\n  \"RECEIVER_PHONE\": \"0987654321\",\n  \"RECEIVER_ADDRESS\": \"Số 1 Ô Chợ Dừa, Phường Định Công, Hoàng Mai, Hà Nội\",\n  \"RECEIVER_PROVINCE\": 1,\n  \"RECEIVER_DISTRICT\": 4,\n  \"RECEIVER_WARD\": 74,\n  \"ENABLE_SORT_CODE\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/createOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "createOrder"]
+            }
+          }
+        },
+        {
+          "name": "createOrderNlp (forward leg)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.ORDER_NUMBER) {",
+                  "  pm.collectionVariables.set('forwardOrderNumber', String(json.data.ORDER_NUMBER));",
+                  "  console.log('Saved forwardOrderNumber =', json.data.ORDER_NUMBER);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SENDER_FULLNAME\": \"AllRangeKit Warehouse\",\n  \"SENDER_PHONE\": \"0900000000\",\n  \"SENDER_ADDRESS\": \"Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh\",\n  \"RECEIVER_FULLNAME\": \"Nguyễn Văn A\",\n  \"RECEIVER_PHONE\": \"0987654321\",\n  \"RECEIVER_ADDRESS\": \"Số 1 Định Công, Hoàng Mai, Hà Nội\",\n  \"PRODUCT_NAME\": \"Health Test Kit\",\n  \"PRODUCT_QUANTITY\": 1,\n  \"PRODUCT_PRICE\": 500000,\n  \"PRODUCT_WEIGHT\": 500,\n  \"PRODUCT_LENGTH\": 20,\n  \"PRODUCT_WIDTH\": 15,\n  \"PRODUCT_HEIGHT\": 10,\n  \"ORDER_PAYMENT\": 1,\n  \"ORDER_SERVICE\": \"VCN\",\n  \"PRODUCT_TYPE\": \"HH\",\n  \"ORDER_SERVICE_ADD\": null,\n  \"ORDER_NOTE\": \"Handle with care - medical kit\",\n  \"MONEY_COLLECTION\": 0,\n  \"EXTRA_MONEY\": 0,\n  \"CHECK_UNIQUE\": false,\n  \"PRODUCT_DETAIL\": [\n    { \"PRODUCT_NAME\": \"Health Test Kit\", \"PRODUCT_QUANTITY\": 1, \"PRODUCT_PRICE\": 500000, \"PRODUCT_WEIGHT\": 500 }\n  ],\n  \"ENABLE_SORT_CODE\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/createOrderNlp",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "createOrderNlp"]
+            },
+            "description": "Forward leg: kit ships from AllRangeKit warehouse to customer. Saves the returned VTP ORDER_NUMBER into `forwardOrderNumber`."
+          }
+        },
+        {
+          "name": "edit (forward leg, status<200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"SENDER_FULLNAME\": \"AllRangeKit Warehouse\",\n  \"SENDER_PHONE\": \"0900000000\",\n  \"SENDER_ADDRESS\": \"Số 1 Trần Hữu Dực, Phường Đại Mỗ, Nam Từ Liêm, Hà Nội\",\n  \"RECEIVER_FULLNAME\": \"Nguyễn Văn A (updated)\",\n  \"RECEIVER_PHONE\": \"0987654321\",\n  \"RECEIVER_ADDRESS\": \"Số 99 Định Công, Hoàng Mai, Hà Nội\",\n  \"PRODUCT_NAME\": \"Health Test Kit\",\n  \"PRODUCT_QUANTITY\": 1,\n  \"PRODUCT_PRICE\": 500000,\n  \"PRODUCT_WEIGHT\": 600,\n  \"PRODUCT_TYPE\": \"HH\",\n  \"ORDER_PAYMENT\": 1,\n  \"ORDER_SERVICE\": \"VCN\",\n  \"ORDER_NOTE\": \"Updated note\",\n  \"MONEY_COLLECTION\": 0,\n  \"EXTRA_MONEY\": 0,\n  \"CHECK_UNIQUE\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/edit",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "edit"]
+            },
+            "description": "Only works while ORDER_STATUS < 200. Run shortly after create or after Mock Control > push-status with a status < 200."
+          }
+        },
+        {
+          "name": "UpdateOrder TYPE 1 (approve)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TYPE\": 1,\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"NOTE\": \"Approved by ops\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/UpdateOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "UpdateOrder"]
+            }
+          }
+        },
+        {
+          "name": "UpdateOrder TYPE 2 (approve return)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TYPE\": 2,\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"NOTE\": \"Approve return flow\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/UpdateOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "UpdateOrder"]
+            },
+            "description": "Real VTP: when ORDER_STATUS = 505 and partner accepts return. Mock pushes webhook status 515 (Return approved)."
+          }
+        },
+        {
+          "name": "UpdateOrder TYPE 3 (continue delivery)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TYPE\": 3,\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"NOTE\": \"Retry delivery\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/UpdateOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "UpdateOrder"]
+            },
+            "description": "Real VTP: when ORDER_STATUS = 505 but partner wants delivery retried."
+          }
+        },
+        {
+          "name": "UpdateOrder TYPE 4 (cancel)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TYPE\": 4,\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"NOTE\": \"Customer cancelled order\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/UpdateOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "UpdateOrder"]
+            },
+            "description": "Cancels the order (status 107). Only works while ORDER_STATUS < 200."
+          }
+        },
+        {
+          "name": "UpdateOrder TYPE 5 (delete)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TYPE\": 5,\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"NOTE\": \"Remove cancelled order\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/UpdateOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "UpdateOrder"]
+            },
+            "description": "Only valid after TYPE 4 cancel (ORDER_STATUS = 107). Deletes order from mock store."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders - Reverse Leg (sample -> lab)",
+      "description": "AllRangeKit Test Order entity. Sender = customer, Receiver = lab.",
+      "item": [
+        {
+          "name": "createOrderNlp (reverse leg)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.ORDER_NUMBER) {",
+                  "  pm.collectionVariables.set('reverseOrderNumber', String(json.data.ORDER_NUMBER));",
+                  "  console.log('Saved reverseOrderNumber =', json.data.ORDER_NUMBER);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SENDER_FULLNAME\": \"Nguyễn Văn A\",\n  \"SENDER_PHONE\": \"0987654321\",\n  \"SENDER_ADDRESS\": \"Số 1 Định Công, Hoàng Mai, Hà Nội\",\n  \"RECEIVER_FULLNAME\": \"AllRangeKit Lab\",\n  \"RECEIVER_PHONE\": \"0900000000\",\n  \"RECEIVER_ADDRESS\": \"Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh\",\n  \"PRODUCT_NAME\": \"Test Sample Return\",\n  \"PRODUCT_QUANTITY\": 1,\n  \"PRODUCT_PRICE\": 0,\n  \"PRODUCT_WEIGHT\": 200,\n  \"PRODUCT_LENGTH\": 15,\n  \"PRODUCT_WIDTH\": 10,\n  \"PRODUCT_HEIGHT\": 5,\n  \"ORDER_PAYMENT\": 1,\n  \"ORDER_SERVICE\": \"VCN\",\n  \"PRODUCT_TYPE\": \"HH\",\n  \"ORDER_NOTE\": \"Biological sample - keep upright\",\n  \"MONEY_COLLECTION\": 0,\n  \"EXTRA_MONEY\": 0,\n  \"CHECK_UNIQUE\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/createOrderNlp",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "createOrderNlp"]
+            },
+            "description": "Reverse leg: customer sends biological sample back to AllRangeKit lab. Saves the returned VTP ORDER_NUMBER into `reverseOrderNumber`."
+          }
+        },
+        {
+          "name": "UpdateOrder TYPE 4 (cancel reverse)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TYPE\": 4,\n  \"ORDER_NUMBER\": \"{{reverseOrderNumber}}\",\n  \"NOTE\": \"Sample collection cancelled\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/UpdateOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "UpdateOrder"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Printing",
+      "description": "`printing-code` returns the encrypted token in JSON `message` (not `data`). Base64 often contains `+` and `/` — use **Build Print URLs (mock, query)** (`?code=`) so Postman encodes correctly. Mock-only helpers.",
+      "item": [
+        {
+          "name": "printing-code (forward order only)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Code in message', () => pm.expect(json).to.have.property('message'));",
+                  "if (json && typeof json.message === 'string' && json.message.length > 10) {",
+                  "  pm.collectionVariables.set('printCode', json.message);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"EXPIRY_TIME\": 1893456000000,\n  \"ORDER_ARRAY\": [\"{{forwardOrderNumber}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/printing-code",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "printing-code"]
+            },
+            "description": "Use after Forward Leg createOrderNlp. Saves `printCode` from `message`."
+          }
+        },
+        {
+          "name": "printing-code (forward + reverse)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "if (json && typeof json.message === 'string' && json.message.length > 10) {",
+                  "  pm.collectionVariables.set('printCode', json.message);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Token", "value": "{{vtpToken}}" },
+              { "key": "Content-Type", "value": "application/json;charset=UTF-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"EXPIRY_TIME\": 1893456000000,\n  \"ORDER_ARRAY\": [\"{{forwardOrderNumber}}\", \"{{reverseOrderNumber}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v2/order/printing-code",
+              "host": ["{{baseUrl}}"],
+              "path": ["v2", "order", "printing-code"]
+            },
+            "description": "Requires both legs created first (otherwise unknown ORDER_NUMBER)."
+          }
+        },
+        {
+          "name": "Build Print URLs (mock, query)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/__mock/print-url?code={{printCode}}&env=dev&showPostage=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "print-url"],
+              "query": [
+                { "key": "code", "value": "{{printCode}}", "description": "Same string as printing-code response message" },
+                { "key": "env", "value": "dev" },
+                { "key": "showPostage", "value": "1" }
+              ]
+            },
+            "description": "Preferred: query param `code` avoids broken paths when print token contains `/` or `+`. Mock-only."
+          }
+        },
+        {
+          "name": "Build Print URLs (mock, prod domain hide postage)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/__mock/print-url?code={{printCode}}&env=prod&showPostage=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "print-url"],
+              "query": [
+                { "key": "code", "value": "{{printCode}}" },
+                { "key": "env", "value": "prod" },
+                { "key": "showPostage", "value": "0" }
+              ]
+            },
+            "description": "Uses digitalize.viettelpost.vn and hides fee on label (typical customer-facing returns)."
+          }
+        },
+        {
+          "name": "Build Print URLs (legacy path segment)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/__mock/print-url/{{printCode}}?env=dev&showPostage=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "print-url", "{{printCode}}"],
+              "query": [
+                { "key": "env", "value": "dev" },
+                { "key": "showPostage", "value": "1" }
+              ]
+            },
+            "description": "May fail if `printCode` contains `/`. Prefer **mock, query** request."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mock Control",
+      "description": "Dev-only endpoints to drive the simulator manually. Not part of the real VTP API.",
+      "item": [
+        {
+          "name": "List Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/__mock/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "orders"]
+            }
+          }
+        },
+        {
+          "name": "Push Status (custom)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"ORDER_STATUS\": 200,\n  \"NOTE\": \"Manual: picked up\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/__mock/push-status",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "push-status"]
+            }
+          }
+        },
+        {
+          "name": "Cancel (status 107)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/__mock/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Reject (status 503)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"REASON_CODE\": \"30\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/__mock/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "reject"]
+            }
+          }
+        },
+        {
+          "name": "Fail Delivery (status 506)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"REASON_CODE\": \"36\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/__mock/fail-delivery",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "fail-delivery"]
+            }
+          }
+        },
+        {
+          "name": "Pickup Failed (status 102)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"ORDER_STATUS\": 102,\n  \"NOTE\": \"Nhận hàng không thành công\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/__mock/push-status",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "push-status"]
+            }
+          }
+        },
+        {
+          "name": "Returned to Sender (status 504)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ORDER_NUMBER\": \"{{forwardOrderNumber}}\",\n  \"ORDER_STATUS\": 504,\n  \"NOTE\": \"Trả lại người gửi\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/__mock/push-status",
+              "host": ["{{baseUrl}}"],
+              "path": ["__mock", "push-status"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

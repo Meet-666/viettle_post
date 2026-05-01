@@ -1,0 +1,20 @@
+[
+  {
+    "userId": 7856551,
+    "USERNAME": "0933177454",
+    "PASSWORD": "xyz@222",
+    "partner": 7856551,
+    "phone": "0933177454",
+    "postcode": null,
+    "source": 5
+  },
+  {
+    "userId": 7856552,
+    "USERNAME": "admin",
+    "PASSWORD": "password123",
+    "partner": 7856552,
+    "phone": "0900000000",
+    "postcode": null,
+    "source": 5
+  }
+]

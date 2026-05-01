@@ -1,0 +1,9 @@
+[
+  { "PROVINCE_ID": 1,  "PROVINCE_CODE": "HNI", "PROVINCE_NAME": "Hà Nội" },
+  { "PROVINCE_ID": 2,  "PROVINCE_CODE": "HCM", "PROVINCE_NAME": "Hồ Chí Minh" },
+  { "PROVINCE_ID": 3,  "PROVINCE_CODE": "HPG", "PROVINCE_NAME": "Hải Phòng" },
+  { "PROVINCE_ID": 4,  "PROVINCE_CODE": "DNG", "PROVINCE_NAME": "Đà Nẵng" },
+  { "PROVINCE_ID": 5,  "PROVINCE_CODE": "CTO", "PROVINCE_NAME": "Cần Thơ" },
+  { "PROVINCE_ID": 20, "PROVINCE_CODE": "LCI", "PROVINCE_NAME": "Lào Cai" },
+  { "PROVINCE_ID": 36, "PROVINCE_CODE": "NDH", "PROVINCE_NAME": "Nam Định" }
+]

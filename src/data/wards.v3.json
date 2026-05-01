@@ -1,0 +1,9 @@
+[
+  { "WARDS_ID": 49876, "WARDS_NAME": "Phường Đại Mỗ",     "PROVINCE_ID": 1 },
+  { "WARDS_ID": 49902, "WARDS_NAME": "Phường Tây Mỗ",     "PROVINCE_ID": 1 },
+  { "WARDS_ID": 74,    "WARDS_NAME": "Phường Định Công",  "PROVINCE_ID": 1 },
+  { "WARDS_ID": 498,   "WARDS_NAME": "Phường Quan Hoa",   "PROVINCE_ID": 1 },
+  { "WARDS_ID": 7001,  "WARDS_NAME": "Phường Bến Nghé",   "PROVINCE_ID": 2 },
+  { "WARDS_ID": 7102,  "WARDS_NAME": "Phường Thạnh Xuân", "PROVINCE_ID": 2 },
+  { "WARDS_ID": 51284, "WARDS_NAME": "Phường Vị Hoàng",   "PROVINCE_ID": 36 }
+]
