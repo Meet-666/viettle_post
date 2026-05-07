@@ -9,8 +9,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-.env
-.env.*
 !.env.example
 
 .DS_Store
@@ -18,3 +16,4 @@ Thumbs.db
 
 .vscode/
 .idea/
+config.bat

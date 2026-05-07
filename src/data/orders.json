@@ -906,5 +906,423 @@
     },
     "createdAt": "2026-05-01T08:39:36.466Z",
     "updatedAt": "2026-05-01T08:53:36.475Z"
+  },
+  {
+    "vtpOrderNumber": "29928590078",
+    "partnerReference": "KIT-VUA-DAC023",
+    "status": 501,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 16:19:02",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 16:19:35",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 16:21:02",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 16:24:02",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 16:27:02",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 16:30:02",
+        "note": "Đang giao hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 16:33:02",
+        "note": "Giao thành công"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "29928590078",
+      "CHECK_UNIQUE": false,
+      "SENDER_FULLNAME": "Test user",
+      "SENDER_PHONE": "0123123123",
+      "SENDER_ADDRESS": "houe 23, Phường Phúc Tân, Quận Hoàn Kiếm, Thành phố Hà Nội, Vietnam",
+      "RECEIVER_FULLNAME": "AllRangeKit Lab",
+      "RECEIVER_PHONE": "0900000000",
+      "RECEIVER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "PRODUCT_NAME": "Test Sample Return",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 0,
+      "PRODUCT_WEIGHT": 200,
+      "PRODUCT_LENGTH": 15,
+      "PRODUCT_WIDTH": 10,
+      "PRODUCT_HEIGHT": 5,
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "Sample return for kit VUA-DAC023",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 2,
+      "RECEIVER_WARD": 7102
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 2,
+      "DISTRICT_ID": 65,
+      "WARD_ID": 7102
+    },
+    "createdAt": "2026-05-01T10:49:02.416Z",
+    "updatedAt": "2026-05-01T11:03:02.539Z"
+  },
+  {
+    "vtpOrderNumber": "71714294758",
+    "partnerReference": "ORD-260318-4804",
+    "status": 200,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 16:26:28",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 16:26:58",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 16:28:28",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 16:30:58",
+        "note": "Postman test"
+      },
+      {
+        "code": 300,
+        "at": "01/05/2026 16:31:28",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 400,
+        "at": "01/05/2026 16:34:28",
+        "note": "Đi tuyến nhận đến"
+      },
+      {
+        "code": 500,
+        "at": "01/05/2026 16:37:28",
+        "note": "Đang giao hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 16:40:28",
+        "note": "Giao thành công"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 16:41:47",
+        "note": "picked up"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 16:54:09",
+        "note": "picked up"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 16:55:01",
+        "note": "picked up"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 16:55:06",
+        "note": "picked up"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 16:57:52",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 16:58:26",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 16:58:32",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 16:59:32",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:06:41",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:06:46",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:09:20",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 17:39:06",
+        "note": "self-test from agent"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "71714294758",
+      "CHECK_UNIQUE": false,
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "RECEIVER_FULLNAME": "pradeep d null",
+      "RECEIVER_PHONE": "+84123321123",
+      "RECEIVER_ADDRESS": "sadfh, Phường Quang Trung, Thành phố Hà Giang, Tỉnh Hà Giang",
+      "PRODUCT_NAME": "AllrangeKit Extended STI Screening",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 495000,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "AllRangeKit order ORD-260318-4804",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "SENDER_PROVINCE": 2,
+      "SENDER_WARD": 7102,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T10:56:28.173Z",
+    "updatedAt": "2026-05-01T12:09:06.075Z"
+  },
+  {
+    "vtpOrderNumber": "55269616650",
+    "partnerReference": "ORD-260318-2829",
+    "status": 501,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "01/05/2026 17:09:43",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "01/05/2026 17:10:13",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "01/05/2026 17:11:44",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:12:03",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:14:14",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:14:21",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:14:29",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:14:34",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:15:05",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:16:42",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:18:44",
+        "note": "Postman test - force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:20:24",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:23:20",
+        "note": "force delivered via mock"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:24:36",
+        "note": "force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:29:51",
+        "note": "force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:49:12",
+        "note": "force delivered"
+      },
+      {
+        "code": 501,
+        "at": "01/05/2026 17:52:09",
+        "note": "force delivered"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "ORD-260318-2829",
+      "CHECK_UNIQUE": false,
+      "SENDER_FULLNAME": "AllRangeKit Warehouse",
+      "SENDER_PHONE": "0900000000",
+      "SENDER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "RECEIVER_FULLNAME": "hit v",
+      "RECEIVER_PHONE": "0123123123",
+      "RECEIVER_ADDRESS": "house no 23, Xã Đức Hạnh, Huyện Bảo Lâm, Tỉnh Cao Bằng",
+      "PRODUCT_NAME": "AllrangeKit Extended STI Screening",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 495000,
+      "PRODUCT_WEIGHT": 500,
+      "PRODUCT_LENGTH": 20,
+      "PRODUCT_WIDTH": 15,
+      "PRODUCT_HEIGHT": 10,
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "AllRangeKit order ORD-260318-2829",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "SENDER_PROVINCE": 2,
+      "SENDER_WARD": 7102,
+      "RECEIVER_PROVINCE": 1,
+      "RECEIVER_WARD": 49876
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 1,
+      "DISTRICT_ID": 12,
+      "WARD_ID": 49876
+    },
+    "createdAt": "2026-05-01T11:39:43.688Z",
+    "updatedAt": "2026-05-01T12:22:09.309Z"
+  },
+  {
+    "vtpOrderNumber": "36240875522",
+    "partnerReference": "KIT-VUA-DAC020",
+    "status": 107,
+    "statusHistory": [
+      {
+        "code": 103,
+        "at": "04/05/2026 10:09:52",
+        "note": "Bưu cục cử đi nhận"
+      },
+      {
+        "code": 104,
+        "at": "04/05/2026 10:10:22",
+        "note": "Giao cho Bưu tá đi nhận"
+      },
+      {
+        "code": 200,
+        "at": "04/05/2026 10:11:52",
+        "note": "Đã nhận hàng"
+      },
+      {
+        "code": 300,
+        "at": "04/05/2026 10:14:52",
+        "note": "Đi tuyến phát đi"
+      },
+      {
+        "code": 501,
+        "at": "04/05/2026 10:16:35",
+        "note": "force delivered"
+      },
+      {
+        "code": 107,
+        "at": "04/05/2026 10:18:49",
+        "note": "force delivered"
+      }
+    ],
+    "payload": {
+      "ORDER_NUMBER": "KIT-VUA-DAC020",
+      "CHECK_UNIQUE": false,
+      "SENDER_FULLNAME": "Test user",
+      "SENDER_PHONE": "0123123123",
+      "SENDER_ADDRESS": "house no HG-90, Xã Lũng Cú, Huyện Đồng Văn, Tỉnh Hà Giang, Vietnam",
+      "RECEIVER_FULLNAME": "AllRangeKit Lab",
+      "RECEIVER_PHONE": "0900000000",
+      "RECEIVER_ADDRESS": "Số 18, Phường Thạnh Xuân, Quận 12, Hồ Chí Minh",
+      "PRODUCT_NAME": "Test Sample Return",
+      "PRODUCT_QUANTITY": 1,
+      "PRODUCT_PRICE": 0,
+      "PRODUCT_WEIGHT": 200,
+      "PRODUCT_LENGTH": 15,
+      "PRODUCT_WIDTH": 10,
+      "PRODUCT_HEIGHT": 5,
+      "PRODUCT_TYPE": "HH",
+      "ORDER_PAYMENT": 1,
+      "ORDER_SERVICE": "VCN",
+      "ORDER_SERVICE_ADD": null,
+      "ORDER_NOTE": "Sample return for kit VUA-DAC020",
+      "MONEY_COLLECTION": 0,
+      "EXTRA_MONEY": 0,
+      "SENDER_PROVINCE": 1,
+      "SENDER_WARD": 49876,
+      "RECEIVER_PROVINCE": 2,
+      "RECEIVER_WARD": 7102
+    },
+    "resolvedReceiver": {
+      "PROVINCE_ID": 2,
+      "DISTRICT_ID": 65,
+      "WARD_ID": 7102
+    },
+    "createdAt": "2026-05-04T04:39:52.762Z",
+    "updatedAt": "2026-05-04T04:48:49.068Z"
   }
 ]

@@ -71,6 +71,9 @@ const isDuplicate = (order: MockOrder, status: number, statusDate: string) =>
 
 const sendWebhook = async (payload: WebhookPayload) => {
   const target = config.adminWebhookUrl;
+  console.log(
+    `[webhook] sendWebhook called target=${target || "(none)"} order=${payload.DATA.ORDER_NUMBER} status=${payload.DATA.ORDER_STATUS}`,
+  );
   if (!target) {
     console.log(
       `[webhook] (no ADMIN_WEBHOOK_URL) status=${payload.DATA.ORDER_STATUS} order=${payload.DATA.ORDER_NUMBER}`,
@@ -88,6 +91,9 @@ const sendWebhook = async (payload: WebhookPayload) => {
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
+    console.log(
+      `[webhook] POST ${target} -> ${response.status} order=${payload.DATA.ORDER_NUMBER} status=${payload.DATA.ORDER_STATUS}`,
+    );
     return { ok: response.ok, status: response.status };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
